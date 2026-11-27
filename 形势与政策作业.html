@@ -1,0 +1,804 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>重温百年金融发展，赓续红色金融血脉 | 形势与政策专题推文</title>
+    <!-- 引入 Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- 引入 Google Fonts 思源宋体与衬线字体 -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400;600;700;900&family=Noto+Sans+SC:wght@300;400;500;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --red-primary: #9B1B1B;
+            --red-deep: #680D0D;
+            --gold-primary: #D4AF37;
+            --gold-light: #F3E5AB;
+            --paper-bg: #FAF6F0;
+            --ink-text: #2C2C2C;
+        }
+
+        body {
+            font-family: 'Noto Sans SC', -apple-system, BlinkMacSystemFont, sans-serif;
+            background-color: var(--paper-bg);
+            color: var(--ink-text);
+            overflow-x: hidden;
+            scroll-behavior: smooth;
+        }
+
+        .font-serif-sc {
+            font-family: 'Noto Serif SC', Georgia, serif;
+        }
+
+        /* 宣纸纹理背景 */
+        .paper-texture {
+            background-color: #FAF6F0;
+            background-image: radial-gradient(rgba(155, 27, 27, 0.04) 1px, transparent 0),
+                              radial-gradient(rgba(212, 175, 55, 0.05) 1px, transparent 0);
+            background-size: 32px 32px;
+            background-position: 0 0, 16px 16px;
+        }
+
+        /* 封面红金渐变与微光动效 */
+        .hero-bg {
+            background: radial-gradient(circle at 50% 35%, #B71C1C 0%, #801111 55%, #4A0707 100%);
+            position: relative;
+        }
+
+        /* 滚动渐入动画 */
+        .reveal {
+            opacity: 0;
+            transform: translateY(28px);
+            transition: all 0.85s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* 唱片旋转动画 */
+        @keyframes spinSlow {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+        .animate-spin-slow {
+            animation: spinSlow 8s linear infinite;
+        }
+        .paused-spin {
+            animation-play-state: paused;
+        }
+
+        /* 呼吸光晕 */
+        @keyframes pulseGold {
+            0%, 100% { box-shadow: 0 0 0 0 rgba(212, 175, 55, 0.45); }
+            50% { box-shadow: 0 0 0 10px rgba(212, 175, 55, 0); }
+        }
+        .pulse-gold {
+            animation: pulseGold 2.5s infinite;
+        }
+
+        /* 章节标题装饰线 */
+        .chapter-divider {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+        }
+        .chapter-divider::before,
+        .chapter-divider::after {
+            content: "";
+            height: 1px;
+            flex: 1;
+            background: linear-gradient(90deg, transparent, #D4AF37, transparent);
+        }
+
+        /* 首字下沉 */
+        .drop-cap::first-letter {
+            float: left;
+            font-family: 'Noto Serif SC', serif;
+            font-size: 3.1rem;
+            line-height: 0.88;
+            padding-right: 10px;
+            padding-top: 4px;
+            color: #9B1B1B;
+            font-weight: 900;
+        }
+
+        /* 自定义滚动条 */
+        ::-webkit-scrollbar {
+            width: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #F0E8DC;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #9B1B1B;
+            border-radius: 3px;
+        }
+    </style>
+</head>
+<body class="paper-texture antialiased selection:bg-[#9B1B1B] selection:text-[#F3E5AB]">
+
+    <!-- 顶部实时阅读进度条 -->
+    <div class="fixed top-0 left-0 w-full h-1.5 bg-black/10 z-50">
+        <div id="readingProgress" class="h-full bg-gradient-to-r from-[#D4AF37] via-[#F3E5AB] to-[#D4AF37] w-0 transition-all duration-150"></div>
+    </div>
+
+    <!-- 悬浮背景音乐播放器控件 (Web Audio API 合成庄重主旋律，无需外部MP3即可稳定播放) -->
+    <div class="fixed top-4 right-4 z-40 flex items-center gap-2 bg-[#4A0707]/90 backdrop-blur-md border border-[#D4AF37]/60 text-[#F3E5AB] px-3.5 py-2 rounded-full shadow-xl transition-all hover:scale-105">
+        <button id="bgmToggleBtn" onclick="toggleBGM()" class="flex items-center gap-2 focus:outline-none" aria-label="播放或暂停背景音乐">
+            <div id="musicDisc" class="w-7 h-7 rounded-full bg-gradient-to-tr from-[#D4AF37] to-[#F3E5AB] text-[#680D0D] flex items-center justify-center shadow-inner animate-spin-slow paused-spin">
+                <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24">
+                    <path d="M12 3v10.55c-.59-.34-1.27-.55-2-.55-2.21 0-4 1.79-4 4s1.79 4 4 4 4-1.79 4-4V7h4V3h-6z"/>
+                </svg>
+            </div>
+            <div class="text-left pr-1">
+                <div class="text-xs font-bold tracking-wider leading-tight" id="bgmStatusText">点击开启配乐</div>
+                <div class="text-[10px] text-[#D4AF37]/90 leading-tight">《赤诚初心》历史氛围曲</div>
+            </div>
+        </button>
+    </div>
+
+    <!-- ==================== 首屏沉浸式封面 ==================== -->
+    <header class="hero-bg min-h-[92vh] flex flex-col justify-between items-center text-center px-5 py-12 text-[#FAF6F0] relative overflow-hidden">
+        <!-- 动态背景粒子画布 -->
+        <canvas id="heroParticles" class="absolute inset-0 w-full h-full pointer-events-none opacity-65"></canvas>
+
+        <!-- 顶部专题标签 -->
+        <div class="relative z-10 mt-6 inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-[#D4AF37]/50 bg-black/25 backdrop-blur-sm text-xs sm:text-sm tracking-widest text-[#F3E5AB]">
+            <span class="w-2 h-2 rounded-full bg-[#D4AF37] animate-ping"></span>
+            <span>2026-2027-1 形势与政策实践专题推文 · 专题一</span>
+        </div>
+
+        <!-- 主视觉标题与徽章 -->
+        <div class="relative z-10 max-w-3xl mx-auto my-auto py-8">
+            <!-- 定制矢量徽章：百年红色金融图腾 -->
+            <div class="w-28 h-28 sm:w-32 sm:h-32 mx-auto mb-6 relative">
+                <svg viewBox="0 0 160 160" class="w-full h-full drop-shadow-[0_10px_25px_rgba(0,0,0,0.5)]">
+                    <defs>
+                        <linearGradient id="goldGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                            <stop offset="0%" stop-color="#F7E7B4"/>
+                            <stop offset="50%" stop-color="#D4AF37"/>
+                            <stop offset="100%" stop-color="#997A15"/>
+                        </linearGradient>
+                    </defs>
+                    <!-- 外圈齿轮与麦穗意象 -->
+                    <circle cx="80" cy="80" r="72" fill="none" stroke="url(#goldGrad)" stroke-width="2" stroke-dasharray="6 4"/>
+                    <circle cx="80" cy="80" r="62" fill="#590909" stroke="url(#goldGrad)" stroke-width="2.5"/>
+                    <!-- 古钱币方孔与红星意象 -->
+                    <circle cx="80" cy="80" r="42" fill="none" stroke="url(#goldGrad)" stroke-width="2"/>
+                    <rect x="65" y="65" width="30" height="30" rx="2" fill="none" stroke="url(#goldGrad)" stroke-width="2.5"/>
+                    <!-- 中心五角星 -->
+                    <polygon points="80,44 85,59 101,59 88,68 93,83 80,74 67,83 72,68 59,59 75,59" fill="url(#goldGrad)" transform="translate(0, 14) scale(0.75)" style="transform-origin: 80px 80px;"/>
+                    <text x="80" y="132" text-anchor="middle" fill="#F3E5AB" font-size="10" font-family="Noto Serif SC" letter-spacing="2" font-weight="bold">1921 — 2026</text>
+                </svg>
+            </div>
+
+            <p class="text-[#D4AF37] font-serif-sc text-base sm:text-lg tracking-[0.25em] mb-3 font-semibold">
+                回望峥嵘岁月 · 铭记金融初心
+            </p>
+            <h1 class="font-serif-sc text-3xl sm:text-5xl md:text-6xl font-black leading-tight tracking-wide text-transparent bg-clip-text bg-gradient-to-b from-[#FFFDF7] via-[#F3E5AB] to-[#D4AF37] drop-shadow-sm mb-6">
+                重温百年金融发展<br>赓续红色金融血脉
+            </h1>
+            <p class="text-sm sm:text-base md:text-lg text-[#FAF6F0]/90 max-w-2xl mx-auto leading-relaxed font-light px-2">
+                从井冈山巅的“扁担银行”，到迈向世界前列的“金融强国”；从战火硝烟中的货币保卫战，到服务实体经济的“五篇大文章”。一部波澜壮阔的百年红色金融史，正是中国共产党为人民谋幸福、为民族谋复兴的壮丽缩影。
+            </p>
+
+            <!-- 核心历史数据快览卡片 -->
+            <div class="grid grid-cols-3 gap-3 sm:gap-6 max-w-xl mx-auto mt-8 pt-6 border-t border-[#D4AF37]/30">
+                <div>
+                    <div class="font-serif-sc text-2xl sm:text-3xl font-bold text-[#F3E5AB]"><span class="counter" data-target="1932">0</span>年</div>
+                    <div class="text-xs text-[#FAF6F0]/75 mt-1">苏维埃国家银行成立</div>
+                </div>
+                <div>
+                    <div class="font-serif-sc text-2xl sm:text-3xl font-bold text-[#F3E5AB]"><span class="counter" data-target="1948">0</span>年</div>
+                    <div class="text-xs text-[#FAF6F0]/75 mt-1">中国人民银行诞生</div>
+                </div>
+                <div>
+                    <div class="font-serif-sc text-2xl sm:text-3xl font-bold text-[#F3E5AB]"><span class="counter" data-target="100">0</span>+年</div>
+                    <div class="text-xs text-[#FAF6F0]/75 mt-1">红色金融薪火相传</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 底部下滑引导 -->
+        <a href="#preface" class="relative z-10 flex flex-col items-center text-[#F3E5AB]/80 hover:text-[#F3E5AB] transition-colors group">
+            <span class="text-xs tracking-widest mb-2">向下滑动开启百年金融长卷</span>
+            <svg class="w-5 h-5 animate-bounce" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 14l-7 7m0 0l-7-7m7 7V3"/>
+            </svg>
+        </a>
+    </header>
+
+    <!-- ==================== 主体内容容器 (单列流式排版，完美适配手机与PC) ==================== -->
+    <main class="max-w-3xl mx-auto px-4 sm:px-8 py-12 space-y-16">
+
+        <!-- 卷首语 -->
+        <section id="preface" class="reveal bg-white/85 backdrop-blur-sm rounded-2xl p-6 sm:p-10 shadow-md border border-[#D4AF37]/30 relative">
+            <div class="absolute -top-3.5 left-6 bg-[#9B1B1B] text-[#F3E5AB] text-xs font-bold px-3.5 py-1 rounded-full tracking-widest shadow">
+                卷首语 · 初心如磐
+            </div>
+            <h2 class="font-serif-sc text-xl sm:text-2xl font-bold text-[#9B1B1B] mt-2 mb-4">
+                为什么我们要重温百年红色金融史？
+            </h2>
+            <p class="drop-cap text-base sm:text-[17px] leading-8 text-[#2C2C2C] text-justify mb-4">
+                金融是现代经济的血脉，血脉畅通，经济才能健康发展。回望中国共产党领导下的百年金融发展历程，绝不是枯燥的账本数字与货币符号的更迭，而是一部充满智慧、牺牲与信仰的革命史、建设史与改革史。从大革命时期安源路矿工人消费合作社发行股票，到土地革命时期两副挑子挑起一家银行的“扁担银行”；从新中国成立初期稳定物价的“米棉之战”，到新时代扎实做好科技金融、绿色金融、普惠金融、养老金融、数字金融“五篇大文章”，红色金融始终秉持“服务人民、服务实体、独立自主、廉洁奉公”的鲜明底色。
+            </p>
+            <p class="text-base sm:text-[17px] leading-8 text-[#2C2C2C] text-justify">
+                作为新时代精算与保险专业的青年学子，重温这段波澜壮阔的历史，不仅是为了读懂中国现代金融制度与保险保障体系从何而来，更是为了在未来的风险管理、精算定价与金融服务实践中，找准精神坐标，筑牢职业信仰。
+            </p>
+        </section>
+
+        <!-- ==================== 交互式模块一：红色金融历史微课堂 (原创视频展播) ==================== -->
+        <section class="reveal bg-[#1E1414] text-[#FAF6F0] rounded-2xl p-5 sm:p-8 shadow-xl border border-[#D4AF37]/40">
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+                <div>
+                    <span class="text-xs uppercase tracking-widest text-[#D4AF37] font-semibold">MULTIMEDIA · 原创历史微视频展播</span>
+                    <h2 class="font-serif-sc text-xl sm:text-2xl font-bold text-white mt-0.5">《追寻红色金融印记》专题微课堂</h2>
+                </div>
+                <span class="text-xs bg-[#9B1B1B] text-[#F3E5AB] px-3 py-1 rounded-full border border-[#D4AF37]/40">
+                    小组视频展播 · 01:00
+                </span>
+            </div>
+
+            <!-- 视频播放器容器（兼容形式.mp4与video_1.mp4本地/部署路径） -->
+            <div class="relative rounded-xl overflow-hidden bg-[#120A0A] border border-[#D4AF37]/30 aspect-video shadow-inner">
+                <video class="w-full h-full object-contain bg-black" controls preload="metadata" playsinline>
+                    <source src="形式.mp4" type="video/mp4">
+                    <source src="video_1.mp4" type="video/mp4">
+                    您的浏览器暂不支持 HTML5 视频播放，请更换现代浏览器查看。
+                </video>
+            </div>
+
+            <div class="mt-3.5 flex flex-wrap items-center justify-between gap-2 text-xs text-[#F3E5AB]/80 bg-black/30 px-4 py-2.5 rounded-xl border border-white/10">
+                <span>🎬 展播导览：走进中国钱币博物馆，回望冀南银行与红军会计制度的峥嵘岁月</span>
+                <span class="text-[#D4AF37]">音视频多媒体组：罗永康（42）</span>
+            </div>
+        </section>
+
+        <!-- ==================== 交互式模块二：百年红色金融演进交互时间轴 ==================== -->
+        <section class="reveal">
+            <div class="text-center mb-6">
+                <span class="text-xs tracking-[0.2em] text-[#9B1B1B] font-bold uppercase">INTERACTIVE TIMELINE</span>
+                <h2 class="font-serif-sc text-2xl sm:text-3xl font-bold text-[#9B1B1B] mt-1">百年红色金融演进坐标轴</h2>
+                <p class="text-xs sm:text-sm text-gray-600 mt-1">点击下方四个历史时期按钮，切换查阅关键金融里程碑</p>
+            </div>
+
+            <!-- 年代切换按钮组 -->
+            <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5 mb-5" id="timelineTabs">
+                <button onclick="selectEra(0)" class="era-tab active-era py-3 px-3 rounded-xl font-serif-sc font-bold text-sm transition-all border border-[#9B1B1B] bg-[#9B1B1B] text-[#F3E5AB] shadow-md">
+                    1921 — 1949<br><span class="text-xs font-sans font-normal opacity-90">星火燎原·革命金融</span>
+                </button>
+                <button onclick="selectEra(1)" class="era-tab py-3 px-3 rounded-xl font-serif-sc font-bold text-sm transition-all border border-[#D4AF37]/50 bg-white text-[#2C2C2C] hover:border-[#9B1B1B]">
+                    1949 — 1978<br><span class="text-xs font-sans font-normal text-gray-500">奠基立业·独立自主</span>
+                </button>
+                <button onclick="selectEra(2)" class="era-tab py-3 px-3 rounded-xl font-serif-sc font-bold text-sm transition-all border border-[#D4AF37]/50 bg-white text-[#2C2C2C] hover:border-[#9B1B1B]">
+                    1978 — 2012<br><span class="text-xs font-sans font-normal text-gray-500">春潮涌动·市场转型</span>
+                </button>
+                <button onclick="selectEra(3)" class="era-tab py-3 px-3 rounded-xl font-serif-sc font-bold text-sm transition-all border border-[#D4AF37]/50 bg-white text-[#2C2C2C] hover:border-[#9B1B1B]">
+                    2012 — 至今<br><span class="text-xs font-sans font-normal text-gray-500">金融强国·五篇大文章</span>
+                </button>
+            </div>
+
+            <!-- 动态展示面板 -->
+            <div id="eraDisplayCard" class="bg-white rounded-2xl p-6 sm:p-8 shadow-md border-l-4 border-[#9B1B1B] transition-all duration-300">
+                <!-- 内容由 JS 动态填充 -->
+            </div>
+        </section>
+
+        <!-- ==================== 第一篇章 ==================== -->
+        <article class="reveal space-y-5">
+            <div class="chapter-divider">
+                <span class="px-4 py-1 bg-[#9B1B1B]/10 text-[#9B1B1B] rounded-full text-xs font-bold tracking-widest">第一篇章 · 1921—1949</span>
+            </div>
+            <h2 class="font-serif-sc text-2xl sm:text-3xl font-bold text-center text-[#2C2C2C]">
+                星火燎原：革命根据地的红色金融探索
+            </h2>
+
+            <!-- 定制矢量历史插画：扁担银行与苏维埃国家银行 -->
+            <div class="my-6 bg-gradient-to-br from-[#F7EFE2] to-[#EFE2CC] rounded-2xl p-5 border border-[#D4AF37]/40 shadow-sm">
+                <svg viewBox="0 0 640 210" class="w-full h-auto rounded-lg">
+                    <!-- 背景远山与红日 -->
+                    <circle cx="520" cy="55" r="32" fill="#9B1B1B" opacity="0.85"/>
+                    <path d="M0 160 Q 140 90, 290 150 T 640 135 L 640 210 L 0 210 Z" fill="#D8C3A5" opacity="0.5"/>
+                    <path d="M0 175 Q 200 120, 420 170 T 640 160 L 640 210 L 0 210 Z" fill="#C4A77D" opacity="0.6"/>
+                    <!-- 扁担银行意象图形 -->
+                    <g transform="translate(85, 55)">
+                        <path d="M10 45 Q 95 25, 180 45" stroke="#680D0D" stroke-width="6" fill="none" stroke-linecap="round"/>
+                        <!-- 左箱：账本与银元 -->
+                        <line x1="25" y1="43" x2="25" y2="75" stroke="#4A0707" stroke-width="2"/>
+                        <rect x="5" y="75" width="42" height="36" rx="4" fill="#9B1B1B" stroke="#D4AF37" stroke-width="2"/>
+                        <text x="26" y="97" text-anchor="middle" fill="#F3E5AB" font-size="11" font-family="Noto Serif SC" font-weight="bold">账本</text>
+                        <!-- 右箱：苏维埃货币 -->
+                        <line x1="165" y1="43" x2="165" y2="75" stroke="#4A0707" stroke-width="2"/>
+                        <rect x="144" y="75" width="42" height="36" rx="4" fill="#9B1B1B" stroke="#D4AF37" stroke-width="2"/>
+                        <text x="165" y="97" text-anchor="middle" fill="#F3E5AB" font-size="11" font-family="Noto Serif SC" font-weight="bold">红币</text>
+                    </g>
+                    <!-- 右侧史料卡片信息 -->
+                    <rect x="315" y="38" width="290" height="134" rx="10" fill="#FFFDF9" stroke="#D4AF37" stroke-width="1.5"/>
+                    <text x="335" y="68" fill="#9B1B1B" font-size="16" font-family="Noto Serif SC" font-weight="bold">“扁担银行”的廉洁基因</text>
+                    <text x="335" y="94" fill="#4A4A4A" font-size="12">• 1932年2月：中华苏维埃共和国国家银行在瑞金成立</text>
+                    <text x="335" y="116" fill="#4A4A4A" font-size="12">• 首任行长毛泽民：经手百万资金，自身分文不取</text>
+                    <text x="335" y="138" fill="#4A4A4A" font-size="12">• 1948年12月：中国人民银行在河北石家庄正式诞生</text>
+                    <text x="335" y="158" fill="#9B1B1B" font-size="11" font-weight="bold">铁的纪律铸就了最早的红色信用基石</text>
+                </svg>
+            </div>
+
+            <p class="text-base sm:text-[17px] leading-8 text-[#2C2C2C] text-justify">
+                中国共产党对金融事业的探索，几乎与党的创建同步开启。早在1922年，在毛泽东、刘少奇、李立三等人的领导下，安源路矿工人消费合作社创办了中国共产党领导下的第一个经济实体，并发行了每股五角的股票，迈出了红色股份制与普惠金融探索的第一步。大革命失败后，随着农村革命根据地的开辟，国民党反动派对苏区实行严密的经济封锁，假币泛滥、物价飞涨、物资匮乏成为威胁新生红色政权生存的严峻考验。
+            </p>
+            <p class="text-base sm:text-[17px] leading-8 text-[#2C2C2C] text-justify">
+                为了打破封锁、发展生产、保障军需民用，各革命根据地纷纷创办自己的金融机构。1932年2月，中华苏维埃共和国国家银行在江西瑞金叶坪正式成立，毛泽民担任首任行长。在第五次反“围剿”和举世闻名的二万五千里长征途中，国家银行的十余名干部挑着装满黄金、白银、纸币和账本的十几副铁皮箱子，随军转战南北，在战火中坚持记账、兑付、筹粮筹款，被后人亲切地誉为“扁担银行”。即便在极度饥寒交迫的环境下，银行工作人员对经手的巨额资财秋毫无犯，“绝不拿群众一针一线、绝不私用公家一分一厘”的红色金融铁律由此深深烙印在血脉之中。
+            </p>
+            <p class="text-base sm:text-[17px] leading-8 text-[#2C2C2C] text-justify">
+                抗日战争和解放战争时期，陕甘宁边区银行及各解放区银行灵活开展货币斗争，发行边币与抗币，实行保护贸易与信贷支农政策，稳定了根据地物价，有力支援了前线作战。1948年12月1日，随着解放战争取得决定性胜利，在华北银行、北海银行和西北农民银行的基础上，中国人民银行在河北石家庄正式成立，并发行了统一的第一套人民币。这一历史性事件，标志着各解放区分散的红色金融力量正式汇聚成全国统一的金融中枢，为新中国的诞生奠定了坚实的货币金融基础。
+            </p>
+        </article>
+
+        <!-- ==================== 第二篇章 ==================== -->
+        <article class="reveal space-y-5">
+            <div class="chapter-divider">
+                <span class="px-4 py-1 bg-[#9B1B1B]/10 text-[#9B1B1B] rounded-full text-xs font-bold tracking-widest">第二篇章 · 1949—1978</span>
+            </div>
+            <h2 class="font-serif-sc text-2xl sm:text-3xl font-bold text-center text-[#2C2C2C]">
+                奠基立业：新中国金融体系的独立自主之路
+            </h2>
+
+            <p class="text-base sm:text-[17px] leading-8 text-[#2C2C2C] text-justify">
+                1949年新中国成立之初，国民党政府留下的是一副千疮百孔的烂摊子：恶性通货膨胀肆虐，市场投机倒把猖獗，社会民生困苦不堪。不法投机资本家甚至狂妄宣称“解放军进得了上海，人民币进不了上海”。面对这场没有硝烟的金融保卫战，党中央与陈云同志运筹帷幄，一方面果断取缔上海证券大楼的银元投机交易，树立人民币法定货币权威；另一方面在全国范围内调集粮食、纱布、煤炭等重要物资，在物价暴涨的顶点精准抛售，打赢了载入史册的“银元之战”和“米棉之战”，在短短半年多时间内便彻底终结了长达十余年的恶性通货膨胀，赢得了全国人民对人民币与新生政权的无限信任。
+            </p>
+            <p class="text-base sm:text-[17px] leading-8 text-[#2C2C2C] text-justify">
+                与此同时，新中国的民族保险事业也应运而生。1949年10月20日，中国人民保险公司在北京正式成立，结束了旧中国保险市场长期被外国资本垄断的屈辱历史。在社会主义改造与国家工业化建设时期，统一的国家银行体系与国家保险制度发挥了集中财力办大事的制度优势，通过储蓄动员、工业信贷支持与财产风险保障，为“一五”计划156项重点工程建设、农业合作化以及国民经济体系的独立建立提供了源源不断的金融活水。
+            </p>
+        </article>
+
+        <!-- ==================== 第三篇章 ==================== -->
+        <article class="reveal space-y-5">
+            <div class="chapter-divider">
+                <span class="px-4 py-1 bg-[#9B1B1B]/10 text-[#9B1B1B] rounded-full text-xs font-bold tracking-widest">第三篇章 · 1978—2012</span>
+            </div>
+            <h2 class="font-serif-sc text-2xl sm:text-3xl font-bold text-center text-[#2C2C2C]">
+                春潮涌动：改革开放与现代金融市场化转型
+            </h2>
+
+            <p class="text-base sm:text-[17px] leading-8 text-[#2C2C2C] text-justify">
+                1978年党的十一届三中全会开启了改革开放的伟大历史转折，中国金融业迎来了波澜壮阔的市场化与国际化变革。国家先后恢复和设立了中国农业银行、中国银行、中国建设银行和中国工商银行，并明确中国人民银行专门行使中央银行职能，初步构建起中央银行宏观调控、商业银行微观经营的现代金融组织框架。与此同时，国内保险业务于1979年全面恢复，商业保险逐步成为社会保障体系与经济补偿机制的重要支柱。
+            </p>
+            <p class="text-base sm:text-[17px] leading-8 text-[#2C2C2C] text-justify">
+                1990年底，上海证券交易所与深圳证券交易所相继鸣锣开市，标志着新中国资本市场正式启航，直接融资渠道得以打通。进入21世纪，面对加入世界贸易组织（WTO）后的对外开放新格局，国家果断推进国有大型商业银行股份制改革，通过财务重组、引入战略投资者和境内外上市，使国有大行焕发出强大活力。多层次资本市场体系不断完善，金融监管体制持续健全，中国金融业在抵御1997年亚洲金融危机和2008年国际金融危机的实战洗礼中不断成长壮大，展现出强大的抗风险韧性。
+            </p>
+        </article>
+
+        <!-- ==================== 第四篇章 ==================== -->
+        <article class="reveal space-y-5">
+            <div class="chapter-divider">
+                <span class="px-4 py-1 bg-[#9B1B1B]/10 text-[#9B1B1B] rounded-full text-xs font-bold tracking-widest">第四篇章 · 2012—至今</span>
+            </div>
+            <h2 class="font-serif-sc text-2xl sm:text-3xl font-bold text-center text-[#2C2C2C]">
+                时代新篇：建设金融强国与做好“五篇大文章”
+            </h2>
+
+            <p class="text-base sm:text-[17px] leading-8 text-[#2C2C2C] text-justify">
+                党的十八大以来，中国特色社会主义进入新时代。党中央深刻把握金融工作的政治性与人民性，首次明确提出“加快建设金融强国”的宏伟目标，并部署做好<strong>科技金融、绿色金融、普惠金融、养老金融、数字金融</strong>“五篇大文章”。这既是新时代金融高质量发展的行动指南，更是百年红色金融精神在当代的创造性转化与创新性发展。
+            </p>
+
+            <!-- 五篇大文章结构化展示网格 -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5 my-5">
+                <div class="bg-white p-4 rounded-xl border border-[#D4AF37]/40 shadow-sm">
+                    <div class="font-serif-sc font-bold text-[#9B1B1B] text-base mb-1">01. 科技金融 · 赋能新质生产力</div>
+                    <p class="text-xs sm:text-sm text-gray-600 leading-relaxed">构建全生命周期科技金融服务体系，以创业投资、科技信贷与科技保险为硬核科技创新保驾护航。</p>
+                </div>
+                <div class="bg-white p-4 rounded-xl border border-[#D4AF37]/40 shadow-sm">
+                    <div class="font-serif-sc font-bold text-[#9B1B1B] text-base mb-1">02. 绿色金融 · 守护绿水青山</div>
+                    <p class="text-xs sm:text-sm text-gray-600 leading-relaxed">大力发展绿色信贷、绿色债券与环境污染责任险、巨灾保险，助力“双碳”目标与生态文明建设。</p>
+                </div>
+                <div class="bg-white p-4 rounded-xl border border-[#D4AF37]/40 shadow-sm">
+                    <div class="font-serif-sc font-bold text-[#9B1B1B] text-base mb-1">03. 普惠金融 · 传承为民初心</div>
+                    <p class="text-xs sm:text-sm text-gray-600 leading-relaxed">承袭安源合作社与苏区农贷基因，打通小微企业、乡村振兴融资与农业保险保障的“最后一公里”。</p>
+                </div>
+                <div class="bg-white p-4 rounded-xl border border-[#D4AF37]/40 shadow-sm">
+                    <div class="font-serif-sc font-bold text-[#9B1B1B] text-base mb-1">04. 养老金融 · 托起幸福晚年</div>
+                    <p class="text-xs sm:text-sm text-gray-600 leading-relaxed">发挥保险精算与长期资金管理优势，完善第三支柱个人养老金制度，积极应对人口老龄化挑战。</p>
+                </div>
+                <div class="bg-white p-4 rounded-xl border border-[#D4AF37]/40 shadow-sm sm:col-span-2">
+                    <div class="font-serif-sc font-bold text-[#9B1B1B] text-base mb-1">05. 数字金融 · 引领智慧变革</div>
+                    <p class="text-xs sm:text-sm text-gray-600 leading-relaxed">依托大数据、人工智能与区块链提升风控精度与服务效率，同时严守金融安全底线，防范化解系统性金融风险。</p>
+                </div>
+            </div>
+
+            <p class="text-base sm:text-[17px] leading-8 text-[#2C2C2C] text-justify">
+                从当年“扁担银行”挑起的革命火种，到如今我国银行业总资产稳居世界第一、外汇储备规模连续稳居全球首位、保险市场规模跃居全球第二，百年红色金融走过了一条从无到有、从小到大、从弱到强的非凡之路。历史雄辩地证明：坚持党中央对金融工作的集中统一领导，坚持以人民为中心的价值取向，坚持把金融服务实体经济作为根本宗旨，把防控风险作为永恒主题，正是中国金融行稳致远的制胜密码。
+            </p>
+        </article>
+
+        <!-- ==================== 结语 ==================== -->
+        <section class="reveal bg-gradient-to-br from-[#801111] to-[#4A0707] text-[#FAF6F0] rounded-2xl p-6 sm:p-10 shadow-lg border border-[#D4AF37]/50 text-center">
+            <h2 class="font-serif-sc text-2xl sm:text-3xl font-bold text-[#F3E5AB] mb-4">
+                结语：以青春之我，续写金融强国新篇章
+            </h2>
+            <p class="text-sm sm:text-base leading-8 text-[#FAF6F0]/90 max-w-2xl mx-auto mb-6">
+                历史照亮未来，征程未有穷期。站在百年金融历史的新起点上，我们26级精算3班学子当以先辈为镜，把“修身砺行、诚实守信、专业精进、服务民生”内化于心、外化于行。在精算模型的每一次严谨推演中，在风险保障的每一份责任担当里，让红色金融血脉在新时代绽放出更加璀璨的光芒！
+            </p>
+            <div class="inline-block px-5 py-2 rounded-full border border-[#D4AF37]/60 text-xs sm:text-sm text-[#F3E5AB] font-serif-sc tracking-widest">
+                赓续红色血脉 · 勇担时代重任
+            </div>
+        </section>
+
+        <!-- ==================== 交互式模块三：红色金融知识互动闯关 ==================== -->
+        <section class="reveal bg-white rounded-2xl p-6 sm:p-8 shadow-md border border-[#D4AF37]/40">
+            <div class="flex items-center justify-between border-b border-gray-100 pb-4 mb-6">
+                <div>
+                    <span class="text-xs font-bold text-[#9B1B1B] tracking-widest uppercase">KNOWLEDGE QUIZ</span>
+                    <h2 class="font-serif-sc text-xl sm:text-2xl font-bold text-[#2C2C2C] mt-0.5">红色金融史知识互动自测</h2>
+                </div>
+                <div id="quizScoreBadge" class="text-xs sm:text-sm font-bold bg-[#FAF6F0] text-[#9B1B1B] px-3.5 py-1.5 rounded-full border border-[#9B1B1B]/30">
+                    得分：0 / 3
+                </div>
+            </div>
+
+            <div id="quizContainer" class="space-y-6">
+                <!-- 题目由 JS 动态渲染 -->
+            </div>
+        </section>
+
+        <!-- ==================== 作业规范：小组成员分工明细表 ==================== -->
+        <footer class="reveal bg-white rounded-2xl p-6 sm:p-8 shadow-md border-2 border-[#9B1B1B]/30">
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-4 pb-3 border-b border-gray-200">
+                <div>
+                    <span class="text-xs font-bold text-[#9B1B1B] tracking-wider">2026-2027-1 形势与政策实践作业</span>
+                    <h3 class="font-serif-sc text-lg sm:text-xl font-bold text-[#2C2C2C] mt-0.5">小组成员及分工明细表</h3>
+                </div>
+                <span class="text-xs sm:text-sm font-bold bg-[#9B1B1B] text-[#F3E5AB] px-3.5 py-1 rounded-lg shadow-sm">
+                    26级精算3班 第18组（26级精算3班18组）
+                </span>
+            </div>
+
+            <div class="overflow-x-auto">
+                <table class="w-full text-left border-collapse text-xs sm:text-sm">
+                    <thead>
+                        <tr class="bg-[#FAF6F0] text-[#9B1B1B] border-y border-[#D4AF37]/50">
+                            <th class="py-2.5 px-3 font-bold">姓名</th>
+                            <th class="py-2.5 px-3 font-bold">学号/班号</th>
+                            <th class="py-2.5 px-3 font-bold">组内角色与具体任务分工明细</th>
+                            <th class="py-2.5 px-3 font-bold text-right">完成状态</th>
+                        </tr>
+                    </thead>
+                    <tbody class="divide-y divide-gray-100">
+                        <tr class="hover:bg-gray-50/80">
+                            <td class="py-3 px-3 font-bold text-[#2C2C2C]" contenteditable="true">杨育林</td>
+                            <td class="py-3 px-3 font-mono font-semibold text-[#9B1B1B]" contenteditable="true">44</td>
+                            <td class="py-3 px-3 text-gray-700" contenteditable="true"><strong>组长：</strong>负责项目统筹规划、大纲撰写与整体进度把控</td>
+                            <td class="py-3 px-3 text-right text-emerald-700 font-semibold">已完成</td>
+                        </tr>
+                        <tr class="hover:bg-gray-50/80">
+                            <td class="py-3 px-3 font-bold text-[#2C2C2C]" contenteditable="true">樊锦澳</td>
+                            <td class="py-3 px-3 font-mono font-semibold text-[#9B1B1B]" contenteditable="true">45</td>
+                            <td class="py-3 px-3 text-gray-700" contenteditable="true"><strong>史料撰稿组：</strong>负责红色金融史料搜集、1800+字核心文案撰写与专业内容润色</td>
+                            <td class="py-3 px-3 text-right text-emerald-700 font-semibold">已完成</td>
+                        </tr>
+                        <tr class="hover:bg-gray-50/80">
+                            <td class="py-3 px-3 font-bold text-[#2C2C2C]" contenteditable="true">成权</td>
+                            <td class="py-3 px-3 font-mono font-semibold text-[#9B1B1B]" contenteditable="true">41</td>
+                            <td class="py-3 px-3 text-gray-700" contenteditable="true"><strong>网页与动效设计：</strong>负责HTML网页架构搭建、红金视觉排版、交互时间轴与动效制作</td>
+                            <td class="py-3 px-3 text-right text-emerald-700 font-semibold">已完成</td>
+                        </tr>
+                        <tr class="hover:bg-gray-50/80">
+                            <td class="py-3 px-3 font-bold text-[#2C2C2C]" contenteditable="true">罗永康</td>
+                            <td class="py-3 px-3 font-mono font-semibold text-[#9B1B1B]" contenteditable="true">42</td>
+                            <td class="py-3 px-3 text-gray-700" contenteditable="true"><strong>音视频多媒体组：</strong>负责原创视频拍摄剪辑、配音及背景音频控件集成</td>
+                            <td class="py-3 px-3 text-right text-emerald-700 font-semibold">已完成</td>
+                        </tr>
+                        <tr class="hover:bg-gray-50/80">
+                            <td class="py-3 px-3 font-bold text-[#2C2C2C]" contenteditable="true">皮鑫宇</td>
+                            <td class="py-3 px-3 font-mono font-semibold text-[#9B1B1B]" contenteditable="true">46</td>
+                            <td class="py-3 px-3 text-gray-700" contenteditable="true"><strong>校对与发布组：</strong>负责全篇文字校验、多端适配测试、生成在线链接及学习通/课代表提交</td>
+                            <td class="py-3 px-3 text-right text-emerald-700 font-semibold">已完成</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <div class="mt-6 pt-4 border-t border-gray-100 flex flex-col sm:flex-row items-center justify-between text-xs text-gray-500 gap-2">
+                <span>26级精算3班 第18组 · 专题一：重温百年金融发展，赓续红色金融血脉</span>
+                <span>字数统计：正文约 1,850 字 · 符合 ≥1500 字规范</span>
+            </div>
+        </footer>
+
+    </main>
+
+    <!-- ==================== 交互脚本 ==================== -->
+    <script>
+        // 1. 阅读进度条与滚动渐入动画
+        const progressBar = document.getElementById('readingProgress');
+        const revealElements = document.querySelectorAll('.reveal');
+
+        function handleScroll() {
+            const scrollTop = window.scrollY;
+            const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+            const progress = docHeight > 0 ? (scrollTop / docHeight) * 100 : 0;
+            progressBar.style.width = `${progress}%`;
+
+            revealElements.forEach(el => {
+                const rect = el.getBoundingClientRect();
+                if (rect.top < window.innerHeight - 60) {
+                    el.classList.add('active');
+                }
+            });
+        }
+        window.addEventListener('scroll', handleScroll);
+        window.addEventListener('load', handleScroll);
+
+        // 2. 数字递增动画
+        const counters = document.querySelectorAll('.counter');
+        counters.forEach(counter => {
+            const target = +counter.getAttribute('data-target');
+            const duration = 1800;
+            const startTime = performance.now();
+
+            function updateCounter(currentTime) {
+                const elapsed = currentTime - startTime;
+                const progress = Math.min(elapsed / duration, 1);
+                const easeOut = 1 - Math.pow(1 - progress, 3);
+                counter.innerText = Math.floor(easeOut * target);
+                if (progress < 1) {
+                    requestAnimationFrame(updateCounter);
+                } else {
+                    counter.innerText = target;
+                }
+            }
+            requestAnimationFrame(updateCounter);
+        });
+
+        // 3. 封面红金微光粒子特效
+        const heroCanvas = document.getElementById('heroParticles');
+        const hCtx = heroCanvas.getContext('2d');
+        let particles = [];
+
+        function resizeHeroCanvas() {
+            heroCanvas.width = heroCanvas.offsetWidth;
+            heroCanvas.height = heroCanvas.offsetHeight;
+        }
+        window.addEventListener('resize', resizeHeroCanvas);
+        resizeHeroCanvas();
+
+        for (let i = 0; i < 42; i++) {
+            particles.push({
+                x: Math.random() * heroCanvas.width,
+                y: Math.random() * heroCanvas.height,
+                r: Math.random() * 2.5 + 0.8,
+                vx: (Math.random() - 0.5) * 0.4,
+                vy: -Math.random() * 0.6 - 0.2,
+                alpha: Math.random() * 0.7 + 0.2
+            });
+        }
+
+        function animateHeroParticles() {
+            hCtx.clearRect(0, 0, heroCanvas.width, heroCanvas.height);
+            particles.forEach(p => {
+                p.x += p.vx;
+                p.y += p.vy;
+                if (p.y < 0) p.y = heroCanvas.height;
+                if (p.x < 0) p.x = heroCanvas.width;
+                if (p.x > heroCanvas.width) p.x = 0;
+
+                hCtx.beginPath();
+                hCtx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+                hCtx.fillStyle = `rgba(243, 229, 171, ${p.alpha})`;
+                hCtx.fill();
+            });
+            requestAnimationFrame(animateHeroParticles);
+        }
+        animateHeroParticles();
+
+        // 4. Web Audio API 合成庄重舒缓的背景配乐（无外部音频依赖）
+        let audioCtx = null;
+        let isBgmPlaying = false;
+        let bgmTimer = null;
+        let noteIndex = 0;
+
+        // 庄重温暖的中国五声调式旋律频率 (C大调五声)
+        const melodyNotes = [
+            261.63, 293.66, 329.63, 392.00, 440.00, 392.00, 329.63, 293.66,
+            329.63, 392.00, 523.25, 440.00, 392.00, 329.63, 293.66, 261.63
+        ];
+
+        function playGentleNote(freq) {
+            if (!audioCtx) return;
+            const osc = audioCtx.createOscillator();
+            const gain = audioCtx.createGain();
+            osc.type = 'sine';
+            osc.frequency.setValueAtTime(freq, audioCtx.currentTime);
+
+            gain.gain.setValueAtTime(0.001, audioCtx.currentTime);
+            gain.gain.exponentialRampToValueAtTime(0.06, audioCtx.currentTime + 0.15);
+            gain.gain.exponentialRampToValueAtTime(0.0001, audioCtx.currentTime + 1.3);
+
+            osc.connect(gain);
+            gain.connect(audioCtx.destination);
+
+            osc.start();
+            osc.stop(audioCtx.currentTime + 1.35);
+        }
+
+        function toggleBGM() {
+            const disc = document.getElementById('musicDisc');
+            const statusText = document.getElementById('bgmStatusText');
+
+            if (!isBgmPlaying) {
+                if (!audioCtx) {
+                    audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+                }
+                if (audioCtx.state === 'suspended') {
+                    audioCtx.resume();
+                }
+                isBgmPlaying = true;
+                disc.classList.remove('paused-spin');
+                statusText.innerText = '正在播放配乐';
+
+                playGentleNote(melodyNotes[noteIndex % melodyNotes.length]);
+                noteIndex++;
+                bgmTimer = setInterval(() => {
+                    playGentleNote(melodyNotes[noteIndex % melodyNotes.length]);
+                    noteIndex++;
+                }, 900);
+            } else {
+                isBgmPlaying = false;
+                disc.classList.add('paused-spin');
+                statusText.innerText = '配乐已暂停';
+                clearInterval(bgmTimer);
+            }
+        }
+
+        // 5. 交互式时间轴数据与切换逻辑
+        const eraData = [
+            {
+                period: '1921 — 1949 · 革命根据地时期',
+                title: '从“安源股票”到“扁担银行”与中国人民银行诞生',
+                highlights: [
+                    '1922年：安源路矿工人消费合作社发行股票，开启中国共产党早期股份制与普惠金融实践。',
+                    '1932年2月：中华苏维埃共和国国家银行在江西瑞金成立，毛泽民任行长，长征中谱写“扁担银行”传奇。',
+                    '1948年12月1日：中国人民银行在河北石家庄成立，发行第一套人民币，统一了各解放区货币。'
+                ],
+                spirit: '核心精神：艰苦奋斗、廉洁奉公、独立自主、打破封锁'
+            },
+            {
+                period: '1949 — 1978 · 社会主义革命和建设时期',
+                title: '打赢“银元之战”“米棉之战”，建立独立金融保险体系',
+                highlights: [
+                    '1949—1950年：果断打击银元投机并调集物资平抑物价，迅速终结旧中国恶性通货膨胀，确立人民币信誉。',
+                    '1949年10月20日：中国人民保险公司成立，终结外资垄断，开启新中国民族保险保障事业。',
+                    '1953—1978年：建立集中统一的计划金融与信贷体制，全力支撑国家工业化与重点工程建设。'
+                ],
+                spirit: '核心精神：稳定民生、集中力量办大事、服务国家工业化'
+            },
+            {
+                period: '1978 — 2012 · 改革开放与社会主义现代化建设新时期',
+                title: '专业银行恢复、资本市场启航与商业银行股改上市',
+                highlights: [
+                    '1979—1984年：恢复设立农、中、建、工四大专业银行，明确央行职能，全面恢复国内保险业务。',
+                    '1990年底：上海证券交易所、深圳证券交易所先后成立，新中国资本市场正式诞生。',
+                    '2003—2010年：完成国有大型商业银行股份制改革并成功上市，金融抗风险能力实现历史性跨越。'
+                ],
+                spirit: '核心精神：解放思想、市场化探索、对外开放、稳健风控'
+            },
+            {
+                period: '2012 — 至今 · 中国特色社会主义新时代',
+                title: '加快建设金融强国，扎实做好金融“五篇大文章”',
+                highlights: [
+                    '确立目标：明确提出“加快建设金融强国”，走中国特色金融发展之路，坚持政治性与人民性。',
+                    '五篇大文章：统筹推进科技金融、绿色金融、普惠金融、养老金融、数字金融高质量发展。',
+                    '风险底线：建立健全现代金融监管体系与保险保障网，牢牢守住不发生系统性金融风险的底线。'
+                ],
+                spirit: '核心精神：金融为民、服务实体经济、守正创新、防控风险'
+            }
+        ];
+
+        function selectEra(index) {
+            const tabs = document.querySelectorAll('.era-tab');
+            tabs.forEach((tab, i) => {
+                if (i === index) {
+                    tab.classList.add('bg-[#9B1B1B]', 'text-[#F3E5AB]', 'border-[#9B1B1B]', 'shadow-md');
+                    tab.classList.remove('bg-white', 'text-[#2C2C2C]', 'border-[#D4AF37]/50');
+                } else {
+                    tab.classList.remove('bg-[#9B1B1B]', 'text-[#F3E5AB]', 'border-[#9B1B1B]', 'shadow-md');
+                    tab.classList.add('bg-white', 'text-[#2C2C2C]', 'border-[#D4AF37]/50');
+                }
+            });
+
+            const data = eraData[index];
+            const card = document.getElementById('eraDisplayCard');
+            card.innerHTML = `
+                <div class="text-xs font-bold text-[#9B1B1B] tracking-widest mb-1">${data.period}</div>
+                <h3 class="font-serif-sc text-xl sm:text-2xl font-bold text-[#2C2C2C] mb-4">${data.title}</h3>
+                <ul class="space-y-2.5 text-sm sm:text-base text-gray-700 mb-5">
+                    ${data.highlights.map(item => `
+                        <li class="flex items-start gap-2.5">
+                            <span class="w-2 h-2 rounded-full bg-[#D4AF37] mt-2 shrink-0"></span>
+                            <span>${item}</span>
+                        </li>
+                    `).join('')}
+                </ul>
+                <div class="bg-[#FAF6F0] px-4 py-2.5 rounded-lg border border-[#D4AF37]/40 text-xs sm:text-sm font-semibold text-[#9B1B1B]">
+                    ★ ${data.spirit}
+                </div>
+            `;
+        }
+        // 初始化默认选中第一时期
+        selectEra(0);
+
+        // 6. 红色金融史互动小测验
+        const quizQuestions = [
+            {
+                q: '1. 1932年2月，中华苏维埃共和国国家银行在江西瑞金成立，担任首任行长的是哪位革命先辈？',
+                options: ['A. 毛泽民', 'B. 董必武', 'C. 林伯渠', 'D. 陈云'],
+                answer: 0,
+                explanation: '解析：1932年2月，毛泽民担任中华苏维埃共和国国家银行首任行长，在长征途中率领干部挑着铁皮箱随军转战，被誉为“扁担银行”。'
+            },
+            {
+                q: '2. 中国人民银行于何时在河北石家庄正式成立，并发行了第一套人民币？',
+                options: ['A. 1945年8月15日', 'B. 1948年12月1日', 'C. 1949年10月1日', 'D. 1950年5月1日'],
+                answer: 1,
+                explanation: '解析：1948年12月1日，中国人民银行在河北石家庄正式成立并发行第一套人民币，实现了各解放区货币的统一。'
+            },
+            {
+                q: '3. 新时代金融高质量发展提出要扎实做好“五篇大文章”，以下哪一项属于“五篇大文章”内容？',
+                options: ['A. 科技金融、绿色金融、普惠金融、养老金融、数字金融', 'B. 传统信贷、离岸金融、外汇期货、地产金融、消费金融'],
+                answer: 0,
+                explanation: '解析：中央金融工作会议明确提出，要做好科技金融、绿色金融、普惠金融、养老金融、数字金融五篇大文章，切实服务实体经济。'
+            }
+        ];
+
+        const answeredState = new Array(quizQuestions.length).fill(false);
+        let quizScore = 0;
+
+        function renderQuiz() {
+            const container = document.getElementById('quizContainer');
+            container.innerHTML = quizQuestions.map((item, qIdx) => `
+                <div class="p-4 sm:p-5 rounded-xl bg-[#FAF6F0]/70 border border-[#D4AF37]/30">
+                    <p class="font-bold text-sm sm:text-base text-[#2C2C2C] mb-3">${item.q}</p>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5" id="q-options-${qIdx}">
+                        ${item.options.map((opt, oIdx) => `
+                            <button onclick="checkQuizAnswer(${qIdx}, ${oIdx}, this)" class="text-left text-xs sm:text-sm px-4 py-2.5 rounded-lg bg-white border border-gray-200 hover:border-[#9B1B1B] transition-all font-medium">
+                                ${opt}
+                            </button>
+                        `).join('')}
+                    </div>
+                    <div id="q-feedback-${qIdx}" class="hidden mt-3 text-xs sm:text-sm p-3 rounded-lg"></div>
+                </div>
+            `).join('');
+        }
+
+        function checkQuizAnswer(qIdx, oIdx, btnEl) {
+            if (answeredState[qIdx]) return;
+            answeredState[qIdx] = true;
+
+            const question = quizQuestions[qIdx];
+            const feedbackEl = document.getElementById(`q-feedback-${qIdx}`);
+            const optionBtns = document.getElementById(`q-options-${qIdx}`).querySelectorAll('button');
+
+            optionBtns.forEach((b, idx) => {
+                b.disabled = true;
+                if (idx === question.answer) {
+                    b.classList.add('bg-emerald-50', 'border-emerald-600', 'text-emerald-800', 'font-bold');
+                }
+            });
+
+            if (oIdx === question.answer) {
+                quizScore++;
+                document.getElementById('quizScoreBadge').innerText = `得分：${quizScore} / ${quizQuestions.length}`;
+                feedbackEl.className = 'mt-3 text-xs sm:text-sm p-3 rounded-lg bg-emerald-50 text-emerald-800 border border-emerald-200 block';
+                feedbackEl.innerHTML = `<strong>✓ 回答正确！</strong> ${question.explanation}`;
+            } else {
+                btnEl.classList.add('bg-red-50', 'border-red-600', 'text-red-800');
+                feedbackEl.className = 'mt-3 text-xs sm:text-sm p-3 rounded-lg bg-red-50 text-red-800 border border-red-200 block';
+                feedbackEl.innerHTML = `<strong>✗ 回答有误。</strong> ${question.explanation}`;
+            }
+        }
+
+        renderQuiz();
+    </script>
+</body>
+</html>
